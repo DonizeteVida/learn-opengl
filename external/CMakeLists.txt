@@ -1,4 +1,2 @@
-subdirs(
-    glad
-    glfw
-)
+add_subdirectory(glad)
+add_subdirectory(glfw)
