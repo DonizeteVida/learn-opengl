@@ -9,6 +9,9 @@ include(FetchContent)
 
 add_executable(learn-opengl main.cpp)
 
+#only one loader implementation should be enabled
+add_subdirectory(loader/glad)
+
 # only one window implementation should be enabled
 #add_subdirectory(window/sdl3)
 #add_subdirectory(window/glfw)
