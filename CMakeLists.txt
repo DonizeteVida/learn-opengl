@@ -10,4 +10,5 @@ include(FetchContent)
 add_executable(learn-opengl main.cpp)
 
 # only one window implementation should be enabled
-add_subdirectory(window/sdl3)
+#add_subdirectory(window/sdl3)
+add_subdirectory(window/glfw)
