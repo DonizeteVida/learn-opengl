@@ -1,9 +1,9 @@
 #include <cmath>
 
+#include <loader/loader.hpp>
 #include <SDL3/SDL.h>
 
 static SDL_Window *window = NULL;
-static SDL_Renderer *renderer = NULL;
 
 int main()
 {
@@ -19,27 +19,20 @@ int main()
     SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 3);
     SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_CORE);
 
-    if (!SDL_CreateWindowAndRenderer(
-            "SDL3: Learn OpenGL",
-            320,
-            240,
-            SDL_WINDOW_RESIZABLE,
-            &window,
-            &renderer))
+    if (!(window = SDL_CreateWindow(
+              "SDL3: Learn OpenGL",
+              320,
+              240,
+              SDL_WINDOW_RESIZABLE | SDL_WINDOW_OPENGL)))
     {
         SDL_Log("Couldn't create window/renderer: %s", SDL_GetError());
         return SDL_APP_FAILURE;
     }
 
-    if (!SDL_SetRenderLogicalPresentation(
-            renderer,
-            320,
-            240,
-            SDL_LOGICAL_PRESENTATION_LETTERBOX))
-    {
-        SDL_Log("Couldn't create window/renderer: %s", SDL_GetError());
-        return SDL_APP_FAILURE;
-    }
+    auto context = SDL_GL_CreateContext(window);
+    SDL_GL_MakeCurrent(window, context);
+
+    loadGL(SDL_GL_GetProcAddress);
 
     SDL_Event event;
     while (true)
@@ -63,18 +56,18 @@ int main()
         }
 
         const double now = (double)SDL_GetTicks() / 1000.0;
-        const uint8_t red = std::abs(std::sin(now)) * 255;
-        const uint8_t green = std::abs(std::cos(now)) * 255;
-        const uint8_t blue = std::abs(std::sin(now)) * 255;
+        const float red = std::abs(std::sin(now));
+        const float green = std::abs(std::cos(now));
+        const float blue = std::abs(std::sin(now));
 
-        SDL_SetRenderDrawColor(renderer, red, green, blue, SDL_ALPHA_OPAQUE_FLOAT);
-        SDL_RenderClear(renderer);
-        SDL_RenderPresent(renderer);
+        glClearColor(red, green, blue, 1.0F);
+        glClear(GL_COLOR_BUFFER_BIT);
+
+        SDL_GL_SwapWindow(window);
 
         SDL_Delay(16); // 60 FPS
     }
 
 exit:
-    SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);
 }

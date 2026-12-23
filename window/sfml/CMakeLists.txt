@@ -9,4 +9,4 @@ set(SFML_USE_SYSTEM_DEPS OFF)
 FetchContent_MakeAvailable(SFML)
 
 add_executable(window sfml.cpp)
-target_link_libraries(window SFML::Window SFML::Graphics)
+target_link_libraries(window loader SFML::Window)

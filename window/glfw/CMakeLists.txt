@@ -7,7 +7,5 @@ FetchContent_Declare(
 
 FetchContent_MakeAvailable(glfw)
 
-find_package(OpenGL REQUIRED)
-
 add_executable(window glfw.cpp)
-target_link_libraries(window glfw OpenGL::GL)
+target_link_libraries(window loader glfw)

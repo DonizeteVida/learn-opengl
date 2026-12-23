@@ -1,6 +1,7 @@
 #include <cmath>
 #include <thread>
 
+#include <loader/loader.hpp>
 #include <GLFW/glfw3.h>
 
 static GLFWwindow *window;
@@ -27,6 +28,8 @@ int main()
     }
 
     glfwMakeContextCurrent(window);
+
+    loadGL(glfwGetProcAddress);
 
     for (;;)
     {

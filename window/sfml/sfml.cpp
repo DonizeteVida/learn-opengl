@@ -1,7 +1,7 @@
 #include <cmath>
 
+#include <loader/loader.hpp>
 #include <SFML/Window.hpp>
-#include <SFML/Graphics.hpp>
 
 int main()
 {
@@ -12,8 +12,10 @@ int main()
     settings.minorVersion = 3;
     settings.attributeFlags = sf::ContextSettings::Attribute::Core;
 
-    sf::RenderWindow window(sf::VideoMode({320, 240}), "SFML: Learn OpenGL", sf::State::Windowed, settings);
+    sf::Window window(sf::VideoMode({320, 240}), "SFML: Learn OpenGL", sf::State::Windowed, settings);
     window.setFramerateLimit(60);
+
+    loadGL(sf::Context::getFunction);
 
     sf::Clock clock;
 
@@ -30,7 +32,8 @@ int main()
         const float green = std::abs(std::cos(now));
         const float blue = std::abs(std::sin(now));
 
-        window.clear(sf::Color(red * 255, green * 255, blue * 255));
+        glClearColor(red, green, blue, 1.0F);
+        glClear(GL_COLOR_BUFFER_BIT);
 
         window.display();
     }

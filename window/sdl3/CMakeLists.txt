@@ -8,4 +8,4 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(SDL3)
 
 add_executable(window sdl3.cpp)
-target_link_libraries(window SDL3::SDL3-static)
+target_link_libraries(window loader SDL3::SDL3-static)
